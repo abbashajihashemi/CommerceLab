@@ -27,17 +27,10 @@ RUN dotnet publish "Inventories.Api.csproj" -c Release -o /app/publish /p:UseApp
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app
 
-# for non-root environment (better)
-RUN adduser --disabled-password --gecos "" appuser && chown -R appuser /app
-USER appuser
-
 COPY --from=publish /app/publish .
-ENV ASPNETCORE_URLS=http://+:8011
-EXPOSE 8011
 
-USER root
-RUN apt-get update && apt-get install -y --no-install-recommends curl \
-    && rm -rf /var/lib/apt/lists/*
-USER appuser
+ENV ASPNETCORE_URLS=http://+:80
+ENV ASPNETCORE_HTTP_PORTS=80
+EXPOSE 80
 
 ENTRYPOINT ["dotnet", "Inventories.Api.dll"]

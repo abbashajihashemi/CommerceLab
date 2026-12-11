@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Orders.Application.Inventories;
+using Orders.Infrastructure.Exceptions;
 
 namespace Orders.Infrastructure.Clients.Inventories;
 
@@ -15,23 +16,48 @@ public class InventoryClient(
         IEnumerable<long> productCodes,
         CancellationToken ct = default)
     {
-        var ids = productCodes.Distinct().ToArray();
-        if (ids.Length == 0)
+        var codes = productCodes.Distinct().ToArray();
+        if (codes.Length == 0)
         {
-            logger.LogWarning("Stock inquiry with invalid empty productCodes");
+            logger.LogWarning("Stock inquiry with invalid empty productCodes for vendorCode {vendorCode}", vendorCode);
             return [];
         }
 
-        var body = new StockQueryRequest(ids);
-        logger.LogInformation("Stock inquiry sending request for vendor {VendorCode} with {Count} products", vendorCode, ids.Length);
+        logger.LogInformation("Stock inquiry sending request for vendor with code {VendorCode}", vendorCode);
+        var response = await TryExecuteQueryAsync(vendorCode, codes, ct);
 
+        return response?.Data ?? [];
+    }
+
+    private async Task<StockQueryResponse?> TryExecuteQueryAsync(
+        int vendorCode,
+        long[] productCodes,
+        CancellationToken ct = default)
+    {
+        var body = new StockQueryRequest(productCodes);
         var route = $"api/v1/vendors/{vendorCode}/stock/products";
-        using var response = await httpClient.PostAsJsonAsync(route, body, ct);
 
-        response.EnsureSuccessStatusCode();
+        try
+        {
+            using var response = await httpClient.PostAsJsonAsync(route, body, ct);
+            response.EnsureSuccessStatusCode();
 
-        var payload = await response.Content.ReadFromJsonAsync<StockQueryResponse>(JsonOptions, ct);
-        return payload?.Data ?? [];
+            return await response.Content.ReadFromJsonAsync<StockQueryResponse>(JsonOptions, ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (HttpRequestException e)
+        {
+            logger.LogError(e, "Inventory connection failed, please check your configuration. VendorCode {vendorCode}", vendorCode);
+            throw new InfrastructureException("Inventory service connection failed.", e);
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, "Unexpected error. VendorCode {vendorCode}", vendorCode);
+            throw new InfrastructureException("Unexpected inventory service error.", e);
+        }
     }
 
     private static readonly JsonSerializerOptions JsonOptions = new()
