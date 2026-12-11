@@ -1,5 +1,5 @@
-@HostAddress = http://localhost:8010
-@orderId = 358e482b-1c3d-4a38-93fd-593b0456e241
+@HostAddress = http://localhost:80
+@orderId = 10000000-0000-0000-0000-000000000001
 
 GET {{HostAddress}}/health
 Accept: application/json
@@ -19,7 +19,7 @@ X-Correlation-Id: demo-corr-001
 }
 ###
 
-GET {{HostAddress}}/api/v1/orders/10000000-0000-0000-0000-000000000003
+GET {{HostAddress}}/api/v1/orders/{{orderId}}
 Accept: application/json
 X-Correlation-Id: demo-corr-023
 

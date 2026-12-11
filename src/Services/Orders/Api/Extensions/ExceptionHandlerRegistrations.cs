@@ -10,6 +10,7 @@ internal static class ExceptionHandlerRegistrations
 
         services.AddExceptionHandler<ValidationExceptionHandler>();
         services.AddExceptionHandler<NotFoundExceptionHandler>();
+        services.AddExceptionHandler<InfrastructureExceptionHandler>();
         services.AddExceptionHandler<GlobalExceptionHandler>();
     }
 }

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Orders.Application.Abstractions.Persistence;
-using Orders.Application.Inventory;
+using Orders.Application.Inventories;
 using Orders.Domain;
 
 namespace Orders.Application.Orders.Queries;
@@ -13,8 +13,6 @@ public sealed class OrderDetailHandler(
 {
     public async Task<Result<OrderDetailDto>> HandleAsync(OrderDetailQuery request, CancellationToken ct = default)
     {
-        logger.LogInformation("OrderDetailHandler start for order by orderId {orderId}", request.Id);
-
         var order = await orderRepository.GetOrderWithItemsByIdAsync(request.Id, ct);
         if (order == null)
         {
@@ -25,7 +23,6 @@ public sealed class OrderDetailHandler(
         var itemsInventories = await GetProductsInventories(order, ct);
         var result = MapOrderToResult(order, itemsInventories);
 
-        logger.LogInformation("OrderDetailHandler finish for order by orderId {orderId}", request.Id);
         return Result<OrderDetailDto>.Success(result);
     }
 
@@ -35,12 +32,14 @@ public sealed class OrderDetailHandler(
     {
         if (order.StepStatus != OrderStepStatus.Unpaid)
         {
-            logger.LogInformation("OrderDetailHandler don't need get inventory. Step status {stepStatus}", order.StepStatus);
+            logger.LogDebug("Don't need get inventory because order {orderId} step status is {stepStatus}",
+                order.Id, order.StepStatus);
+
             return [];
         }
 
         var productCodes = order.Items.Select(x => x.ProductCode).ToList();
-        return await inventoryClient.GetStockAsync(productCodes, ct);
+        return await inventoryClient.GetStockAsync(order.VendorCode, productCodes, ct);
     }
 
     private static OrderDetailDto MapOrderToResult(
