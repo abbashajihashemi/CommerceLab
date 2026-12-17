@@ -32,7 +32,7 @@ public sealed class OrderDetailHandler(
     {
         if (order.StepStatus != OrderStepStatus.Unpaid)
         {
-            logger.LogDebug("Don't need get inventory because order {orderId} step status is {stepStatus}",
+            logger.LogDebug("OrderDetailHandler don't need get inventory because order {orderId} step status is {stepStatus}",
                 order.Id, order.StepStatus);
 
             return [];
