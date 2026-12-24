@@ -1,3 +1,5 @@
+using Application.Abstractions.Messaging;
+using Application.Abstractions.Results;
 using Orders.Domain;
 
 namespace Orders.Application.Orders.Queries;

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Application.Pagination;
 using Orders.Application.Orders.Queries;
 using Orders.Domain;
 
@@ -13,7 +14,7 @@ public class InMemoryOrderRepository : IOrderRepository
         Seed();
     }
 
-    public Task<PagedResult<Order>> SearchAsync(OrderPageFilter filter, CancellationToken ct = default)
+    public Task<PagedResult<Order>> GetByFilterAsync(OrderPageFilter filter, CancellationToken ct = default)
     {
         IEnumerable<Order> storeQuery = Store.Values;
 

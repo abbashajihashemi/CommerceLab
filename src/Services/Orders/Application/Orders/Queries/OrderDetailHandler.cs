@@ -1,3 +1,5 @@
+using Application.Abstractions.Messaging;
+using Application.Abstractions.Results;
 using Microsoft.Extensions.Logging;
 using Orders.Application.Abstractions.Persistence;
 using Orders.Application.Inventories;

@@ -1,28 +1,3 @@
-using Inventories.Api.Extensions;
-using Serilog;
+using AspNet.Extensions;
 
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
-    .CreateBootstrapLogger();
-
-try
-{
-    Log.Information("Starting Inventories API");
-    var builder = WebApplication.CreateBuilder(args);
-
-    builder.Host.UseSerilogLogging();
-    builder.Services.AddApiServices();
-
-    var app = builder.Build();
-    app.UseApiPipeline();
-
-    app.Run();
-}
-catch (Exception e)
-{
-    Log.Fatal(e, "Application terminated unexpectedly");
-}
-finally
-{
-    Log.CloseAndFlush();
-}
+return await ApiHost.RunAsync(args, "Inventories.Api");

@@ -1,3 +1,3 @@
 global using Asp.Versioning;
-global using Orders.Api.Extensions;
-global using Orders.Application.Abstractions.BuildingBlocks.Exceptions;
+global using AspNet.Controllers;
+global using AspNet.Extensions;
