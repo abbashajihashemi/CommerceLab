@@ -1,8 +1,8 @@
-using Application.Abstractions.Results;
+using BuildingBlocks.Application.Abstractions.Results;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace AspNet.Controllers;
+namespace BuildingBlocks.AspNet.Controllers;
 
 public static class ControllerExtensions
 {

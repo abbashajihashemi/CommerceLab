@@ -1,7 +1,7 @@
-﻿using AspNet.ExceptionHandlers;
+﻿using BuildingBlocks.AspNet.ExceptionHandlers;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AspNet.Extensions;
+namespace BuildingBlocks.AspNet.Extensions;
 
 public static class ApiServiceCollectionExtensions
 {

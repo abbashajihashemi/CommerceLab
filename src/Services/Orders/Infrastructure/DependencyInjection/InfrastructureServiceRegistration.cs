@@ -1,4 +1,5 @@
-using AspNet.Middlewares;
+using BuildingBlocks.AspNet.Http;
+using BuildingBlocks.AspNet.Middlewares;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;

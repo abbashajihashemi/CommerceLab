@@ -5,7 +5,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Application\Application.csproj"/>
+        <ProjectReference Include="..\Application\BuildingBlocks.Application.csproj"/>
     </ItemGroup>
 
 </Project>

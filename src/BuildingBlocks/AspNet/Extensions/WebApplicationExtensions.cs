@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
-using AspNet.Middlewares;
+using BuildingBlocks.AspNet.Middlewares;
 using Serilog;
 
-namespace AspNet.Extensions;
+namespace BuildingBlocks.AspNet.Extensions;
 
 public static class WebApplicationExtensions
 {

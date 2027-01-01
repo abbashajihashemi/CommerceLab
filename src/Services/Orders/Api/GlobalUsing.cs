@@ -1,3 +1,3 @@
 global using Asp.Versioning;
-global using AspNet.Controllers;
-global using AspNet.Extensions;
+global using BuildingBlocks.AspNet.Controllers;
+global using BuildingBlocks.AspNet.Extensions;

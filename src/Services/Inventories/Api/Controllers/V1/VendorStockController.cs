@@ -1,5 +1,5 @@
 ﻿using Asp.Versioning;
-using AspNet.Controllers;
+using BuildingBlocks.AspNet.Controllers;
 using Inventories.Api.Applications;
 using Inventories.Api.Controllers.V1.Models;
 using Microsoft.AspNetCore.Mvc;

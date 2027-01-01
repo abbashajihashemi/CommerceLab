@@ -1,6 +1,6 @@
-using Application.Abstractions.Validation;
+using BuildingBlocks.Application.Abstractions.Validation;
 
-namespace Application.Exceptions;
+namespace BuildingBlocks.Application.Exceptions;
 
 public sealed class ValidationException : Exception
 {

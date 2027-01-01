@@ -1,4 +1,4 @@
-using Application.DependencyInjection;
+using BuildingBlocks.Application.DependencyInjection;
 using Orders.Application.Orders.Queries;
 using Orders.Infrastructure.DependencyInjection;
 

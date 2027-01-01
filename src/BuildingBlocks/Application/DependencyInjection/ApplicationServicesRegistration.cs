@@ -1,8 +1,8 @@
 using System.Reflection;
-using Application.Abstractions.Messaging;
+using BuildingBlocks.Application.Abstractions.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Application.DependencyInjection;
+namespace BuildingBlocks.Application.DependencyInjection;
 
 public static class ApplicationServicesRegistration
 {

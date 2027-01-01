@@ -1,4 +1,4 @@
-﻿namespace Application.Pagination;
+﻿namespace BuildingBlocks.Application.Pagination;
 
 internal static class Overfetch
 {

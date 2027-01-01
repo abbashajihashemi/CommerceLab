@@ -1,9 +1,9 @@
-using Application.Exceptions;
+using BuildingBlocks.Application.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace AspNet.ExceptionHandlers;
+namespace BuildingBlocks.AspNet.ExceptionHandlers;
 
 internal class NotFoundExceptionHandler(
     IProblemDetailsService problemDetailsService

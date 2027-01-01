@@ -1,3 +1,3 @@
-namespace Application.Abstractions.Messaging;
+namespace BuildingBlocks.Application.Abstractions.Messaging;
 
 public interface IRequest<T>;

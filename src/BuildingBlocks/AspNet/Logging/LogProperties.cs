@@ -1,4 +1,4 @@
-namespace AspNet.Logging;
+namespace BuildingBlocks.AspNet.Logging;
 
 public static class LogProperties
 {

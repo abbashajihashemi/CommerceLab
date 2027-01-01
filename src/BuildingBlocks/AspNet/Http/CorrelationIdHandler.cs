@@ -1,7 +1,7 @@
-using AspNet.Logging;
+using BuildingBlocks.AspNet.Logging;
 using Microsoft.AspNetCore.Http;
 
-namespace AspNet.Middlewares;
+namespace BuildingBlocks.AspNet.Http;
 
 public class CorrelationIdHandler(
     IHttpContextAccessor httpContextAccessor

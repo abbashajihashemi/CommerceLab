@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace AspNet.Controllers;
+namespace BuildingBlocks.AspNet.Controllers;
 
 [ApiController]
 public class ApiControllerBase : ControllerBase;

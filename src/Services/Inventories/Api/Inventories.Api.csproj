@@ -1,11 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\BuildingBlocks\AspNet\AspNet.csproj"/>
-    </ItemGroup>
-
-    <ItemGroup>
-        <Folder Include="Models\"/>
+        <ProjectReference Include="..\..\..\BuildingBlocks\AspNet\BuildingBlocks.AspNet.csproj"/>
     </ItemGroup>
 
 </Project>

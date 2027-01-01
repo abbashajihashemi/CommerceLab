@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
-namespace AspNet.ExceptionHandlers;
+namespace BuildingBlocks.AspNet.ExceptionHandlers;
 
 internal sealed class GlobalExceptionHandler(
     IProblemDetailsService problemDetailsService,

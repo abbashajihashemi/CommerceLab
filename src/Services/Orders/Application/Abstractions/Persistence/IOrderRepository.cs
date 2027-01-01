@@ -1,4 +1,4 @@
-using Application.Pagination;
+using BuildingBlocks.Application.Pagination;
 using Orders.Application.Orders.Queries;
 using Orders.Domain;
 

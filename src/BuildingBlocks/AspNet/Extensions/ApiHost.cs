@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Hosting;
 using Serilog;
 
-namespace AspNet.Extensions;
+namespace BuildingBlocks.AspNet.Extensions;
 
 public static class ApiHost
 {
@@ -22,7 +22,7 @@ public static class ApiHost
         {
             Log.Information("Starting {0}", applicationName);
 
-            var app = Build(args, configureBuilder, configureApp);
+            var app = Build(args, applicationName, configureBuilder, configureApp);
             await app.RunAsync();
 
             Log.Information("{0} stopped cleanly", applicationName);
@@ -41,6 +41,7 @@ public static class ApiHost
 
     private static WebApplication Build(
         string[] args,
+        string applicationName,
         Action<WebApplicationBuilder>? configureBuilder,
         Action<WebApplication>? configureApp)
     {
@@ -53,7 +54,7 @@ public static class ApiHost
         });
 
         builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
-        builder.Host.UseSerilogLogging();
+        builder.Host.UseSerilogLogging(applicationName);
         builder.Services.AddDefaultApiServices();
         configureBuilder?.Invoke(builder);
 

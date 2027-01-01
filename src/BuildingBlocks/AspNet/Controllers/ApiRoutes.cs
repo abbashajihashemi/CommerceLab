@@ -1,4 +1,4 @@
-namespace AspNet.Controllers;
+namespace BuildingBlocks.AspNet.Controllers;
 
 public static class ApiRoutes
 {

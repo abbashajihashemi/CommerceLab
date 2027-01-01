@@ -1,4 +1,4 @@
-﻿namespace Application.Pagination;
+﻿namespace BuildingBlocks.Application.Pagination;
 
 public sealed record SliceResult<T>(IReadOnlyList<T> Items, int Page, int PageSize, bool HasNextPage)
 {

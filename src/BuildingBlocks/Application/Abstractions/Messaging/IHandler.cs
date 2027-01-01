@@ -1,4 +1,4 @@
-namespace Application.Abstractions.Messaging;
+namespace BuildingBlocks.Application.Abstractions.Messaging;
 
 public interface IHandler<in TRequest, TResponse> where TRequest : IRequest<TResponse>
 {

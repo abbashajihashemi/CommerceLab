@@ -1,4 +1,4 @@
-﻿namespace Application.Pagination;
+﻿namespace BuildingBlocks.Application.Pagination;
 
 public record CursorResult<T, TCursor>(IReadOnlyList<T> Items, TCursor? NextCursor)
     where TCursor : struct

@@ -1,5 +1,5 @@
 using System.Collections.Concurrent;
-using Application.Pagination;
+using BuildingBlocks.Application.Pagination;
 using Orders.Application.Orders.Queries;
 using Orders.Domain;
 

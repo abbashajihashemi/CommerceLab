@@ -1,6 +1,6 @@
-using Application.Abstractions.Messaging;
-using Application.Abstractions.Results;
-using Application.Pagination;
+using BuildingBlocks.Application.Abstractions.Messaging;
+using BuildingBlocks.Application.Abstractions.Results;
+using BuildingBlocks.Application.Pagination;
 using Orders.Domain;
 
 namespace Orders.Application.Orders.Queries;

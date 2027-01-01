@@ -1,7 +1,7 @@
-﻿using Application.Pagination;
+﻿using BuildingBlocks.Application.Pagination;
 using Microsoft.EntityFrameworkCore;
 
-namespace Persistence.Pagination;
+namespace BuildingBlocks.Persistence.Pagination;
 
 public static class QueryablePaginationExtensions
 {

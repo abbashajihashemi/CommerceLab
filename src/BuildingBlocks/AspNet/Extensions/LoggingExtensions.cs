@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Builder;
 using Serilog;
 
-namespace AspNet.Extensions;
+namespace BuildingBlocks.AspNet.Extensions;
 
 public static class LoggingExtensions
 {
-    public static void UseSerilogLogging(this ConfigureHostBuilder host)
+    public static void UseSerilogLogging(this ConfigureHostBuilder host, string applicationName)
     {
         host.UseSerilog((context, services, configuration) => configuration
             .ReadFrom.Configuration(context.Configuration)
@@ -13,7 +13,7 @@ public static class LoggingExtensions
             .Enrich.FromLogContext()
             .Enrich.WithMachineName()
             .Enrich.WithThreadId()
-            .Enrich.WithProperty("Application", context.HostingEnvironment.ApplicationName)
+            .Enrich.WithProperty("Application", applicationName)
             .Enrich.WithProperty("Environment", context.HostingEnvironment.EnvironmentName)
         );
     }

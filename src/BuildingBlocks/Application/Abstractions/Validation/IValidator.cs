@@ -1,4 +1,4 @@
-namespace Application.Abstractions.Validation;
+namespace BuildingBlocks.Application.Abstractions.Validation;
 
 public interface IValidator<in TRequest>
 {

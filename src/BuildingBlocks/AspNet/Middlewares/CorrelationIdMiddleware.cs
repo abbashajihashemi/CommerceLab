@@ -1,7 +1,7 @@
-using AspNet.Logging;
+using BuildingBlocks.AspNet.Logging;
 using Microsoft.AspNetCore.Http;
 
-namespace AspNet.Middlewares;
+namespace BuildingBlocks.AspNet.Middlewares;
 
 public class CorrelationIdMiddleware(RequestDelegate next)
 {

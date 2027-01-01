@@ -1,7 +1,7 @@
 using Asp.Versioning;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AspNet.Extensions;
+namespace BuildingBlocks.AspNet.Extensions;
 
 public static class VersioningExtensions
 {

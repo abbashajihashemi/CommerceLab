@@ -1,4 +1,4 @@
-namespace Application.Abstractions.Results;
+namespace BuildingBlocks.Application.Abstractions.Results;
 
 public class Result
 {

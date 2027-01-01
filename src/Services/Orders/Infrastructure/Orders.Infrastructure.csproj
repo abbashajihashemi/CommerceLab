@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
-        <ProjectReference Include="..\..\..\BuildingBlocks\AspNet\AspNet.csproj"/>
+        <ProjectReference Include="..\..\..\BuildingBlocks\AspNet\BuildingBlocks.AspNet.csproj"/>
         <ProjectReference Include="..\Application\Orders.Application.csproj"/>
         <ProjectReference Include="..\Domain\Orders.Domain.csproj"/>
     </ItemGroup>

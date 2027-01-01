@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
-using Application.Abstractions.Validation;
-using Application.Exceptions;
+using BuildingBlocks.Application.Abstractions.Validation;
+using BuildingBlocks.Application.Exceptions;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Application.Abstractions.Messaging;
+namespace BuildingBlocks.Application.Abstractions.Messaging;
 
 public sealed class Dispatcher(IServiceProvider serviceProvider) : IDispatcher
 {

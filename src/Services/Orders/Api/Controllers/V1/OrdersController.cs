@@ -1,4 +1,4 @@
-using Application.Abstractions.Messaging;
+using BuildingBlocks.Application.Abstractions.Messaging;
 using Microsoft.AspNetCore.Mvc;
 using Orders.Application.Orders.Queries;
 
