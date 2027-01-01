@@ -1,3 +1,5 @@
+using BuildingBlocks.Application.Abstractions.Results;
+
 namespace Orders.Application.Orders;
 
 public class OrderErrors

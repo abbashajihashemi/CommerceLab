@@ -1,3 +1,5 @@
+using BuildingBlocks.Application.Abstractions.Messaging;
+using BuildingBlocks.Application.Abstractions.Results;
 using Microsoft.Extensions.Logging;
 using Orders.Application.Abstractions.Persistence;
 using Orders.Application.Inventories;

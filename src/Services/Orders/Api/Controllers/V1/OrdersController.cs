@@ -1,5 +1,5 @@
+using BuildingBlocks.Application.Abstractions.Messaging;
 using Microsoft.AspNetCore.Mvc;
-using Orders.Application.Abstractions.BuildingBlocks.Messaging;
 using Orders.Application.Orders.Queries;
 
 namespace Orders.Api.Controllers.V1;

@@ -1,8 +1,8 @@
 using System.Net.Http.Json;
 using System.Text.Json;
+using BuildingBlocks.Application.Exceptions;
 using Microsoft.Extensions.Logging;
 using Orders.Application.Inventories;
-using Orders.Infrastructure.Exceptions;
 
 namespace Orders.Infrastructure.Clients.Inventories;
 
@@ -23,7 +23,7 @@ public class InventoryClient(
             return [];
         }
 
-        logger.LogInformation("Stock inquiry sending request for vendor with code {VendorCode}", vendorCode);
+        logger.LogInformation("Stock inquiry sending filter for vendor with code {VendorCode}", vendorCode);
         var response = await TryExecuteQueryAsync(vendorCode, codes, ct);
 
         return response?.Data ?? [];

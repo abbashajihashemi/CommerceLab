@@ -1,15 +1,33 @@
-﻿services:
+﻿x-service-common: &service-common
+  environment:
+    - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
+    - Serilog__WriteTo__1__Args__serverUrl=http://seq:80
+  env_file:
+    - .env
+  healthcheck:
+    test: [ "CMD", "curl", "-f", "http://localhost:8080/health" ]
+    interval: 15s
+    timeout: 5s
+    retries: 3
+    start_period: 10s
+  restart: unless-stopped
+
+services:
   orders:
+    <<: *service-common
     container_name: orders-api
     build:
       context: .
-      dockerfile: docker/orders/Dockerfile
+      dockerfile: docker/Dockerfile
+      args:
+        PROJECT: Orders
+        ASSEMBLY: Orders.Api
     ports:
-      - "80:80"
+      - "80:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
       - Serilog__WriteTo__1__Args__serverUrl=http://seq:80
-      - Services__Inventory__BaseUrl=http://inventories
+      - Services__Inventory__BaseUrl=http://inventories:8080
       - RabbitMQ__Host=rabbitmq
       - RabbitMQ__Username=guest
       - RabbitMQ__Password=guest
@@ -17,37 +35,20 @@
       - seq
       - inventories
       - rabbitmq
-    env_file:
-      - .env
-    healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:80/health" ]
-      interval: 15s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    restart: unless-stopped
+
   inventories:
+    <<: *service-common
     container_name: inventories-api
     build:
       context: .
-      dockerfile: docker/inventories/Dockerfile
+      dockerfile: docker/Dockerfile
+      args:
+        PROJECT: Inventories
+        ASSEMBLY: Inventories.Api
     ports:
-#      - "80:80"
-      - "8011:80"
-    environment:
-      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
-      - Serilog__WriteTo__1__Args__serverUrl=http://seq:80
+      - "8011:8080"
     depends_on:
       - seq
-    env_file:
-      - .env
-    healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:80/health" ]
-      interval: 15s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    restart: unless-stopped
 
   seq:
     image: datalust/seq:latest

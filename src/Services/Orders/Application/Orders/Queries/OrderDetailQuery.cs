@@ -1,3 +1,5 @@
+using BuildingBlocks.Application.Abstractions.Messaging;
+using BuildingBlocks.Application.Abstractions.Results;
 using Orders.Domain;
 
 namespace Orders.Application.Orders.Queries;

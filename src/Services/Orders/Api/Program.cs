@@ -1,27 +1,9 @@
-using Serilog;
+using BuildingBlocks.Application.DependencyInjection;
+using Orders.Application.Orders.Queries;
+using Orders.Infrastructure.DependencyInjection;
 
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
-    .CreateBootstrapLogger();
-
-try
+return await ApiHost.RunAsync(args, "Orders.Api", builder =>
 {
-    Log.Information("Starting Orders API");
-    var builder = WebApplication.CreateBuilder(args);
-
-    builder.Host.UseSerilogLogging();
-    builder.Services.AddApiServices(builder.Configuration);
-
-    var app = builder.Build();
-    app.UseApiPipeline();
-
-    app.Run();
-}
-catch (Exception e)
-{
-    Log.Fatal(e, "Application terminated unexpectedly");
-}
-finally
-{
-    Log.CloseAndFlush();
-}
+    builder.Services.AddApplicationServices(typeof(OrderDetailHandler).Assembly);
+    builder.Services.AddInfrastructure(builder.Configuration);
+});

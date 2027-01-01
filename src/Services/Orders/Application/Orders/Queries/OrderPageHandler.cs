@@ -1,3 +1,6 @@
+using BuildingBlocks.Application.Abstractions.Messaging;
+using BuildingBlocks.Application.Abstractions.Results;
+using BuildingBlocks.Application.Pagination;
 using Microsoft.Extensions.Logging;
 using Orders.Application.Abstractions.Persistence;
 
@@ -12,7 +15,7 @@ public class OrderPageHandler(
     {
         ArgumentNullException.ThrowIfNull(request.Filter);
 
-        var data = await orderRepository.SearchAsync(request.Filter, ct);
+        var data = await orderRepository.GetByFilterAsync(request.Filter, ct);
         logger.LogInformation("OrderPageQuery data fetched successfully, count {count}", data.Items.Count());
 
         var mapData = data.Map(x => x.ToOrderDto());

@@ -1,9 +1,9 @@
+using BuildingBlocks.AspNet.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Orders.Application.Inventories;
 using Orders.Infrastructure.Clients.Inventories;
-using Orders.Infrastructure.Http;
 using Orders.Infrastructure.Persistence;
 
 namespace Orders.Infrastructure.DependencyInjection;
