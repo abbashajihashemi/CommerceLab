@@ -28,7 +28,7 @@ public static class ApiHost
             Log.Information("{0} stopped cleanly", applicationName);
             return 0;
         }
-        catch (Exception e)
+        catch (Exception e) when (e is not HostAbortedException)
         {
             Log.Fatal(e, "{0} terminated unexpectedly", applicationName);
             return 1;

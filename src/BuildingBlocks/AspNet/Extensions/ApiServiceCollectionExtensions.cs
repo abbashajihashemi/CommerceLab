@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using AspNet.ExceptionHandlers;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace AspNet.Extensions;
 
@@ -10,6 +11,13 @@ public static class ApiServiceCollectionExtensions
         services.AddEndpointsApiExplorer();
         services.AddHealthChecks();
         services.AddVersioningApis();
+
+        services.AddProblemDetails();
+
+        services.AddExceptionHandler<ValidationExceptionHandler>();
+        services.AddExceptionHandler<NotFoundExceptionHandler>();
+        services.AddExceptionHandler<InfrastructureExceptionHandler>();
+        services.AddExceptionHandler<GlobalExceptionHandler>();
 
         return services;
     }
